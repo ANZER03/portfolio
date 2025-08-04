@@ -1,0 +1,92 @@
+**Generate the code for a modern, visually stunning, and highly interactive portfolio application using the Next.js framework, styled with Shadcn UI components and Tailwind CSS.**
+
+## **Overall Structure & Unique Design Elements:**
+The application should have the following pages:
+
+### **Home Page:**
+- Feature a **hero section** introducing **Anouar Zerrik**, a **Computer Engineering Master's student specializing in Big Data and Cloud Computing**.
+- A **dynamic background animation** (e.g., subtle particle effects or a gradient morphing effect) to create a futuristic and sleek look.
+- A **brief and engaging paragraph** summarizing his expertise in **Data Engineering, Big Data, Machine Learning, and Web Development**, with an animated typewriter effect for emphasis.
+- A **clear call-to-action button** leading to the 'Projects' page.
+- The overall design should be **clean, modern, and slightly tech-inspired** with elegant glassmorphism or neumorphism elements.
+
+### **Dark Mode & Light Mode Support:**
+- Implement **Shadcn UI's theming system** to allow seamless switching between **dark mode and light mode**.
+- Use **a professional black and white color scheme**, ensuring high contrast and readability.
+- Include a **theme toggle button** in the navigation bar for users to switch between modes effortlessly.
+
+### **About Page:**
+- Provide a **detailed professional summary** of **Anouar Zerrik**, covering:
+  - His **academic background** (Master's in Computer Engineering, Big Data & Cloud Computing at ENSET, University Degree in Decision Engineering & Big Data at ENSA, and more).
+  - His **passion for data analysis, AI, and automation**.
+  - His **goal of contributing to innovative projects and solving real-world challenges in the data field**.
+- Include an **interactive timeline** for his career and education progression.
+- Add a **fun fact or personal philosophy** for a unique touch.
+
+### **Skills Section:**
+- Display a **structured and categorized list of skills**, designed as an **interactive grid** with hover effects revealing more details.
+  - **Programming Languages:** Java, Python.
+  - **Database Management Systems:** MySQL, SQL Server, Oracle, PostgreSQL, SQLite, MongoDB, Cassandra, SQL, PL/SQL.
+  - **Business Intelligence (BI) Tools:** Data Warehouse, ETL (Talend), Data Analysis (Pandas, DuckDB, Matplotlib, Plotly), Data Mining (RapidMiner, Weka).
+  - **Big Data Technologies:** Hadoop, Spark, The Hive, Kafka, HBase.
+  - **Machine Learning & AI Integration:** Scikit-Learn, LangChain, LlamaIndex, LangGraph, CrewAI, AutoGen.
+  - **Workflow Automation:** Make, n8n.
+  - **Web Scraping:** Selenium, BeautifulSoup.
+  - **Cloud Computing & DevOps:** AWS, Docker, Kubernetes.
+  - **Web Development:** JavaScript, PHP, HTML, CSS, Bootstrap, Django, React, NodeJS, Next.js, Express.js.
+  - **Version Control:** Git, GitHub.
+
+### **Projects Page:**
+- Showcase a **gallery of at least six of Anouar's best projects** using Shadcn UI's **Card component** with animated flip or zoom effects.
+- Each card should display:
+  - **Project Title**
+  - **Brief Description**
+  - **Thumbnail Image**
+- Upon clicking a card, users should be taken to a **dedicated project detail page** with animated transitions.
+
+### **Project Details Page:**
+- A dedicated page for each project providing:
+  - **Project Title & Thumbnail**
+  - **Full Description** explaining the **purpose, technologies used, and functionalities**.
+  - **Challenges faced and solutions implemented**.
+  - **Screenshots or a live demo link (if available)**.
+  - **GitHub repository link**.
+- Enhance the page with **a testimonial or personal insight** about the project journey.
+
+- Example projects to include:
+  - **"DataTalk" Web Application:** Built with **Streamlit & LangChain**, allows interaction with databases using **natural language queries** and integrates **Google Generative AI API**.
+  - **Business Scraping Application:** Developed with **Python, Streamlit & Selenium**, extracts business data from Google Maps and automatically sends data to Google Sheets.
+  - **Recruitment Robot Application:** Built using **Java Swing, Jsoup, and JavaMail**, automates job search processes.
+  - **Network Pathfinding Automation App:** Java-based application optimizing network path search.
+  - **Stock Management Web App:** Developed during an internship at Allianz.
+
+### **Blog Page:**
+- List **blog posts in reverse chronological order**, displayed as elegant cards with subtle hover animations.
+- Clicking on a post should lead to a **full blog post page** with **clear typography and responsive layout**.
+- Add **a featured post at the top**, dynamically updating based on recent engagement.
+
+### **Education Section:**
+- Present **Anouar's educational journey**, including an interactive **timeline with animated progress indicators**:
+  - **Master of University Specialized in Computer Engineering, Big Data & Cloud Computing (2024-2026) - ENSET, Mohammedia**
+  - **University Degree in Decision Engineering & Big Data (2023-2024) - ENSA, Kenitra**
+  - **University Technology Diploma in Computer Engineering (2021-2023) - EST, Fez**
+  - **Bachelor of Physical Sciences (2020-2021) - Lycée Al Wahda, Oued Amlil**
+
+### **Contact Page:**
+- Include a **contact form** using Shadcn UI's **Input and Textarea components**, allowing users to enter:
+  - **Name**
+  - **Email Address**
+  - **Message**
+- A **Submit button** styled with Tailwind CSS with an animated hover effect.
+- Display **Anouar's email and links to professional social media** (LinkedIn, GitHub, etc.), arranged in a **floating social media bar**.
+
+### **Navigation & Styling Enhancements:**
+- A **consistent navigation bar** at the top of each page with links to **Home, About, Projects, Blog, Education, and Contact**, with a **smooth scroll effect**.
+- Styled with **Tailwind CSS** for a clean and modern look.
+- Use a **black and white professional color scheme**, ensuring clarity and elegance in both dark and light modes.
+- Ensure the website is **fully responsive and accessible**, including **dark mode support** via Shadcn theming.
+- Add **micro-interactions** to enhance user engagement (e.g., hover effects, subtle animations on buttons and cards).
+- Include **comments in the code** to explain different sections and components.
+
+This prompt should generate a **high-quality, futuristic, and engaging portfolio website** for **Anouar Zerrik**, effectively showcasing his **skills, experience, and projects** in an **interactive and visually stunning way**, with seamless **light and dark mode support**.
+
