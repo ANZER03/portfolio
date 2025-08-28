@@ -1,0 +1,275 @@
+1: import { useState, useEffect } from 'react';
+2: import { Link, useLocation } from 'wouter';
+3: import { ThemeToggle } from './theme-toggle';
+4: import { Button } from './ui/button';
+5: import { Menu, X } from 'lucide-react';
+6: import { scrollToSection } from '@/lib/utils';
+7: import logoAnzer from '@/assets/images/logo-anzer.png';
+8: import logoAnzerWhite from '@/assets/images/logo-anzer-white.png';
+9: 
+10: const Navbar = () => {
+11:   const [isOpen, setIsOpen] = useState(false);
+12:   const [isScrolled, setIsScrolled] = useState(false);
+13:   const [location] = useLocation();
+14:   const [activeSection, setActiveSection] = useState('home');
+15: 
+16:   // Check if the route matches the current path
+17:   const isActive = (path: string) => {
+18:     if (location === '/' && path === 'home') return true;
+19:     if (location.includes('blog/') && path === 'blog') return true;
+20:     return activeSection === path;
+21:   };
+22: 
+23:   // Toggle mobile menu
+24:   const toggleMenu = () => {
+25:     setIsOpen(!isOpen);
+26:   };
+27: 
+28:   // Close mobile menu when clicking a link
+29:   const closeMenu = () => {
+30:     if (isOpen) setIsOpen(false);
+31:   };
+32: 
+33:   // Handle smooth scrolling for anchor links
+34:   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+35:     e.preventDefault();
+36:     closeMenu();
+37:     
+38:     if (location !== '/') {
+39:       // If we're not on the home page, navigate there first then scroll
+40:       window.location.href = `/#${sectionId}`;
+41:     } else {
+42:       // We're already on the home page, just scroll
+43:       scrollToSection(sectionId);
+44:     }
+45:     
+46:     setActiveSection(sectionId);
+47:   };
+48: 
+49:   // Handle scroll event to add/remove shadow and update active section
+50:   useEffect(() => {
+51:     const handleScroll = () => {
+52:       // Add/remove shadow
+53:       if (window.scrollY > 20) {
+54:         setIsScrolled(true);
+55:       } else {
+56:         setIsScrolled(false);
+57:       }
+58:       
+59:       // Update active section based on scroll position
+60:       if (location === '/') {
+61:         const sections = [
+62:           'home', 
+63:           'about', 
+64:           'skills', 
+65:           'projects', 
+66:           'education', 
+67:           'blog', 
+68:           'contact'
+69:         ];
+70:         
+71:         for (const section of sections) {
+72:           const element = document.getElementById(section);
+73:           if (element) {
+74:             const rect = element.getBoundingClientRect();
+75:             const offset = 100; // Adjust this value as needed
+76:             
+77:             if (rect.top <= offset && rect.bottom >= offset) {
+78:               setActiveSection(section);
+79:               break;
+80:             }
+81:           }
+82:         }
+83:       }
+84:     };
+85: 
+86:     window.addEventListener('scroll', handleScroll);
+87:     return () => window.removeEventListener('scroll', handleScroll);
+88:   }, [location]);
+89: 
+90:   return (
+91:     <header className={`sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border transition-colors duration-200 ${
+92:       isScrolled ? 'shadow-md' : ''
+93:     }`}>
+94:       <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
+95:         {/* Logo */}
+96:         <Link href="/" className="text-xl font-bold text-foreground flex items-center gap-2">
+97:           {/* Light mode logo */}
+98:           <img
+99:             src={logoAnzer}
+100:             alt="Anzer Logo"
+101:             className="w-12 h-12 object-contain block dark:hidden"
+102:           />
+103:           {/* Dark mode logo */}
+104:           <img
+105:             src={logoAnzerWhite}
+106:             alt="Anzer Logo White"
+107:             className="w-12 h-12 object-contain hidden dark:block"
+108:           />
+109:           {/* <span>Anouar Zerrik</span> */}
+110:         </Link>
+111:         
+112:         {/* Desktop Menu */}
+113:         <div className="hidden md:flex items-center space-x-6">
+114:           <a 
+115:             href="#home" 
+116:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+117:               isActive('home') ? 'text-primary' : ''
+118:             }`}
+119:             onClick={(e) => handleNavClick(e, 'home')}
+120:           >
+121:             Home
+122:           </a>
+123:           <a 
+124:             href="#about" 
+125:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+126:               isActive('about') ? 'text-primary' : ''
+127:             }`}
+128:             onClick={(e) => handleNavClick(e, 'about')}
+129:           >
+130:             About
+131:           </a>
+132:           <a 
+133:             href="#skills" 
+134:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+135:               isActive('skills') ? 'text-primary' : ''
+136:             }`}
+137:             onClick={(e) => handleNavClick(e, 'skills')}
+138:           >
+139:             Skills
+140:           </a>
+141:           <a 
+142:             href="#projects" 
+143:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+144:               isActive('projects') ? 'text-primary' : ''
+145:             }`}
+146:             onClick={(e) => handleNavClick(e, 'projects')}
+147:           >
+148:             Projects
+149:           </a>
+150:           <a 
+151:             href="#education" 
+152:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+153:               isActive('education') ? 'text-primary' : ''
+154:             }`}
+155:             onClick={(e) => handleNavClick(e, 'education')}
+156:           >
+157:             Education
+158:           </a>
+159:           <a 
+160:             href="#blog" 
+161:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+162:               isActive('blog') ? 'text-primary' : ''
+163:             }`}
+164:             onClick={(e) => handleNavClick(e, 'blog')}
+165:           >
+166:             Blog
+167:           </a>
+168:           <a 
+169:             href="#contact" 
+170:             className={`text-muted-foreground hover:text-primary font-medium transition-colors ${
+171:               isActive('contact') ? 'text-primary' : ''
+172:             }`}
+173:             onClick={(e) => handleNavClick(e, 'contact')}
+174:           >
+175:             Contact
+176:           </a>
+177:           
+178:           {/* Theme Toggle Button */}
+179:           <ThemeToggle />
+180:         </div>
+181:         
+182:         {/* Mobile Menu Button */}
+183:         <div className="flex items-center md:hidden">
+184:           <ThemeToggle />
+185:           <Button
+186:             variant="ghost"
+187:             size="icon"
+188:             className="ml-2"
+189:             aria-label="Toggle menu"
+190:             onClick={toggleMenu}
+191:           >
+192:             {isOpen ? (
+193:               <X className="h-6 w-6" />
+194:             ) : (
+195:               <Menu className="h-6 w-6" />
+196:             )}
+197:           </Button>
+198:         </div>
+199:       </nav>
+200:       
+201:       {/* Mobile Menu */}
+202:       <div className={`md:hidden px-4 py-3 bg-background border-b border-border transition-all duration-200 ${
+203:         isOpen ? 'block' : 'hidden'
+204:       }`}>
+205:         <div className="flex flex-col space-y-3">
+206:           <a 
+207:             href="#home" 
+208:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+209:               isActive('home') ? 'text-primary' : ''
+210:             }`}
+211:             onClick={(e) => handleNavClick(e, 'home')}
+212:           >
+213:             Home
+214:           </a>
+215:           <a 
+216:             href="#about" 
+217:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+218:               isActive('about') ? 'text-primary' : ''
+219:             }`}
+220:             onClick={(e) => handleNavClick(e, 'about')}
+221:           >
+222:             About
+223:           </a>
+224:           <a 
+225:             href="#skills" 
+226:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+227:               isActive('skills') ? 'text-primary' : ''
+228:             }`}
+229:             onClick={(e) => handleNavClick(e, 'skills')}
+230:           >
+231:             Skills
+232:           </a>
+233:           <a 
+234:             href="#projects" 
+235:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+236:               isActive('projects') ? 'text-primary' : ''
+237:             }`}
+238:             onClick={(e) => handleNavClick(e, 'projects')}
+239:           >
+240:             Projects
+241:           </a>
+242:           <a 
+243:             href="#education" 
+244:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+245:               isActive('education') ? 'text-primary' : ''
+246:             }`}
+247:             onClick={(e) => handleNavClick(e, 'education')}
+248:           >
+249:             Education
+250:           </a>
+251:           <a 
+252:             href="#blog" 
+253:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+254:               isActive('blog') ? 'text-primary' : ''
+255:             }`}
+256:             onClick={(e) => handleNavClick(e, 'blog')}
+257:           >
+258:             Blog
+259:           </a>
+260:           <a 
+261:             href="#contact" 
+262:             className={`text-muted-foreground hover:text-primary font-medium py-2 transition-colors ${
+263:               isActive('contact') ? 'text-primary' : ''
+264:             }`}
+265:             onClick={(e) => handleNavClick(e, 'contact')}
+266:           >
+267:             Contact
+268:           </a>
+269:         </div>
+270:       </div>
+271:     </header>
+272:   );
+273: };
+274: 
+275: export default Navbar;

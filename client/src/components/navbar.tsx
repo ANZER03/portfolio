@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
 import { scrollToSection } from '@/lib/utils';
 import logoAnzer from '@/assets/images/logo-anzer.png';
+import logoAnzerWhite from '@/assets/images/logo-anzer-white.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -93,10 +94,17 @@ const Navbar = () => {
       <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="text-xl font-bold text-foreground flex items-center gap-2">
-          <img 
-            src={logoAnzer} 
-            alt="Anzer Logo" 
-            className="w-12 h-12 object-contain" 
+          {/* Light mode logo */}
+          <img
+            src={logoAnzer}
+            alt="Anzer Logo"
+            className="w-12 h-12 object-contain block dark:hidden"
+          />
+          {/* Dark mode logo */}
+          <img
+            src={logoAnzerWhite}
+            alt="Anzer Logo White"
+            className="w-12 h-12 object-contain hidden dark:block"
           />
           {/* <span>Anouar Zerrik</span> */}
         </Link>
