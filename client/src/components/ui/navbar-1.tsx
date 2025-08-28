@@ -11,8 +11,8 @@ const Navbar1 = () => {
   const toggleMenu = () => setIsOpen(!isOpen)
 
   return (
-    <div className="flex justify-center w-full py-6 px-4">
-      <div className="flex items-center justify-between px-6 py-3 bg-white rounded-full shadow-lg w-full max-w-3xl relative z-10">
+    <div className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full py-4 px-4">
+      <div className="flex items-center justify-between px-6 py-3 bg-white rounded-full shadow-lg w-full max-w-3xl relative">
         <div className="flex items-center">
           <motion.div
             className="w-8 h-8 mr-6"
@@ -132,4 +132,3 @@ const Navbar1 = () => {
 
 
 export { Navbar1 }
-

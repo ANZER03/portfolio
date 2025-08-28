@@ -22,9 +22,9 @@ function Hero() {
   }, [titleNumber, titles]);
 
   return (
-    <div className="w-full relative">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="flex gap-5 md:gap-6 lg:gap-8 py-14 md:py-20 lg:py-20 items-center justify-center flex-col">
+    <div className="w-full relative flex-1">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 h-full flex items-center">
+        <div className="flex gap-5 md:gap-6 lg:gap-8 py-8 md:py-10 lg:py-12 items-center justify-center flex-col w-full">
           <div>
             <span className="inline-block text-primary font-semibold text-lg md:text-xl text-center">
               Hello, I'm
